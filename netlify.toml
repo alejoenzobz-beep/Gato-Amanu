@@ -1,0 +1,13 @@
+[build]
+  functions = "netlify/functions"
+
+# Redirige /api/* a las Netlify functions correspondientes
+[[redirects]]
+  from   = "/api/catalog"
+  to     = "/.netlify/functions/catalog"
+  status = 200
+
+[[redirects]]
+  from   = "/api/prompt"
+  to     = "/.netlify/functions/prompt"
+  status = 200
