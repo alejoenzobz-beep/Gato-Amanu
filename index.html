@@ -42,7 +42,7 @@
       --border-strong: rgba(34, 57, 60, 0.22);
 
       /* Nav */
-      --nav-bg:    rgba(34, 57, 60, 0.92);
+      --nav-bg:    rgba(34, 57, 60, 0.98);
       --nav-text:  rgba(244, 242, 234, 0.85);
 
       /* Motion tokens — todos basados en spring/ease-out */
@@ -84,16 +84,16 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Grain texture overlay — fixed pseudo-element, no scroll repaint */
+    /* Grain texture — static, no repaint on scroll */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.35;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.22 0 0 0 0 0.24 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.22 0 0 0 0 0.24 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      will-change: auto;
     }
 
     /* ─── A11Y ────────────────────────────────────────────────────────── */
@@ -219,6 +219,9 @@
       filter: blur(0.5px);
       transition: opacity 2.4s var(--ease-out), transform 18s linear;
       will-change: opacity, transform;
+    }
+    #intro.out .intro-bg {
+      animation: none !important;
     }
     #intro.show-bg .intro-bg {
       opacity: 0.95;
@@ -347,10 +350,9 @@
       align-items: center;
       gap: 1rem;
       background: var(--nav-bg);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
       border-bottom: 1px solid rgba(206, 205, 185, 0.12);
       min-height: 64px;
+      transform: translateZ(0);
     }
     .nav-logo {
       display: inline-flex;
@@ -552,18 +554,14 @@
       position: absolute;
       top: 20%; right: -10%;
       width: 50%; height: 60%;
-      background: radial-gradient(ellipse at center, rgba(175,187,152,0.22) 0%, transparent 65%);
-      filter: blur(50px);
-      animation: drift 22s var(--ease-in-out) infinite;
+      background: radial-gradient(ellipse at center, rgba(175,187,152,0.18) 0%, transparent 65%);
     }
     .hero-atmosphere::after {
       content: '';
       position: absolute;
       bottom: -10%; left: -15%;
       width: 55%; height: 55%;
-      background: radial-gradient(ellipse at center, rgba(70,112,126,0.16) 0%, transparent 60%);
-      filter: blur(60px);
-      animation: drift 26s var(--ease-in-out) infinite reverse;
+      background: radial-gradient(ellipse at center, rgba(70,112,126,0.14) 0%, transparent 60%);
     }
 
     .hero-inner {
@@ -696,11 +694,9 @@
       background:
         radial-gradient(ellipse 60% 55% at 45% 50%, rgba(34,57,60,0.42) 0%, rgba(34,57,60,0.20) 35%, rgba(34,57,60,0) 70%),
         radial-gradient(ellipse 80% 45% at 55% 60%, rgba(70,112,126,0.38) 0%, rgba(70,112,126,0) 65%);
-      filter: blur(2px);
       mix-blend-mode: multiply;
       border-radius: 50%;
       transform: rotate(-12deg);
-      animation: bleed-tl 14s var(--ease-in-out) infinite;
     }
     /* Mancha de acuarela inferior-derecha */
     .hero-frame::after {
@@ -711,19 +707,9 @@
       background:
         radial-gradient(ellipse 55% 50% at 50% 50%, rgba(201,184,154,0.52) 0%, rgba(201,184,154,0.28) 38%, rgba(201,184,154,0) 70%),
         radial-gradient(ellipse 70% 40% at 45% 55%, rgba(107,139,129,0.32) 0%, rgba(107,139,129,0) 65%);
-      filter: blur(2px);
       mix-blend-mode: multiply;
       border-radius: 50%;
       transform: rotate(18deg);
-      animation: bleed-br 18s var(--ease-in-out) infinite;
-    }
-    @keyframes bleed-tl {
-      0%, 100% { transform: rotate(-12deg) scale(1) translate(0,0); opacity: 0.95; }
-      50%      { transform: rotate(-9deg) scale(1.06) translate(2%, -1%); opacity: 1; }
-    }
-    @keyframes bleed-br {
-      0%, 100% { transform: rotate(18deg) scale(1) translate(0,0); opacity: 0.95; }
-      50%      { transform: rotate(15deg) scale(1.05) translate(-2%, 1%); opacity: 1; }
     }
     /* Manchas centrales — acuarela principal */
     .hero-frame-inner {
@@ -740,7 +726,7 @@
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.22 0 0 0 0 0.24 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
-      opacity: 0.55;
+      opacity: 0.45;
       pointer-events: none;
     }
     /* ═══════════════════════════════════════════════════════════════════
@@ -875,20 +861,16 @@
       position: absolute;
       top: -10%; right: -15%;
       width: 50%; height: 60%;
-      background: radial-gradient(ellipse at center, rgba(70,112,126,0.35) 0%, transparent 65%);
-      filter: blur(60px);
+      background: radial-gradient(ellipse at center, rgba(70,112,126,0.28) 0%, transparent 65%);
       pointer-events: none;
-      animation: drift 24s var(--ease-in-out) infinite;
     }
     #human-prompt::after {
       content: '';
       position: absolute;
       bottom: -10%; left: -10%;
       width: 45%; height: 55%;
-      background: radial-gradient(ellipse at center, rgba(107,139,129,0.28) 0%, transparent 65%);
-      filter: blur(60px);
+      background: radial-gradient(ellipse at center, rgba(107,139,129,0.22) 0%, transparent 65%);
       pointer-events: none;
-      animation: drift 28s var(--ease-in-out) infinite reverse;
     }
     .prompt-inner {
       display: grid;
@@ -979,10 +961,9 @@
     /* Dinámica explanation */
     .prompt-dynamic {
       padding: 1.4rem 1.6rem;
-      background: rgba(244, 242, 234, 0.04);
+      background: rgba(244, 242, 234, 0.05);
       border: 1px solid rgba(244, 242, 234, 0.08);
       border-radius: 12px;
-      backdrop-filter: blur(8px);
     }
     .prompt-dynamic-label {
       font-family: 'Geist', sans-serif;
@@ -1097,10 +1078,9 @@
       flex-direction: column;
       gap: 1.6rem;
       padding: 2.2rem;
-      background: rgba(244, 242, 234, 0.04);
+      background: rgba(244, 242, 234, 0.045);
       border: 1px solid rgba(244, 242, 234, 0.10);
       border-radius: 16px;
-      backdrop-filter: blur(10px);
       transition: opacity 0.5s var(--ease-out);
       box-shadow:
         inset 0 1px 0 rgba(244, 242, 234, 0.08),
@@ -1270,6 +1250,12 @@
       background-color: transparent !important;
     }
 
+    /* Lazy rendering de secciones fuera de viewport — gran ganancia en scroll */
+    #galeria, #human-prompt, #contacto, #footer {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 1200px;
+    }
+
     .hidden { display: none !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -1288,8 +1274,7 @@
       top: -10%; left: 50%;
       transform: translateX(-50%);
       width: 80%; height: 70%;
-      background: radial-gradient(ellipse at center, rgba(175,187,152,0.22) 0%, transparent 60%);
-      filter: blur(60px);
+      background: radial-gradient(ellipse at center, rgba(175,187,152,0.18) 0%, transparent 60%);
       pointer-events: none;
     }
     .contact-inner {
@@ -1792,15 +1777,33 @@
     const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
     if (!isTouch) {
-      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+      let rafId = null;
+      let lastMove = performance.now();
 
-      (function tick() {
-        rx += (mx - rx) * 0.18;
-        ry += (my - ry) * 0.18;
-        dot.style.transform  = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-        ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-        requestAnimationFrame(tick);
-      })();
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        lastMove = performance.now();
+        if (rafId === null) tick();
+      }, { passive: true });
+
+      function tick() {
+        const dx = mx - rx, dy = my - ry;
+        rx += dx * 0.20;
+        ry += dy * 0.20;
+        dot.style.transform  = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+
+        // Stop loop if cursor has settled and idle >250ms
+        const idle = performance.now() - lastMove;
+        if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3 && idle > 250) {
+          rafId = null;
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+      // Initial positioning
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
 
       // Hover state sobre interactivos
       document.addEventListener('mouseover', e => {
